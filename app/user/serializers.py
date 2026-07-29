@@ -26,11 +26,28 @@ class UserSerializer(serializers.ModelSerializer):
             "password": {"write_only": True, "min_length": 5}
         }  # write_only ensures the value is no returned
 
+    # overwriting original
     # Only gets called if validation passed
     def create(self, validated_data):
         """Create and return a user with encryted password."""
         # This ensures we are using the customized version
         return get_user_model().objects.create_user(**validated_data)
+
+    # overwriting original
+    # instance is the instance of the user model being updated
+    # validated_data has already passed validator
+    def update(self, instance, validated_data):
+        """Update and return user."""
+        # using pop to remove password from dict
+        password = validated_data.pop("password", None)
+        # calling the existing logic of the update method
+        user = super().update(instance, validated_data)
+
+        if password:
+            user.set_password(password)
+            user.save()
+
+        return user
 
 
 class AuthTokenSerializer(serializers.Serializer):
