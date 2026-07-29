@@ -1,0 +1,18 @@
+"""
+URL mappings for the recipe app.
+"""
+
+from django.urls import path, include
+
+from rest_framework.routers import DefaultRouter
+
+from recipe import views
+
+router = DefaultRouter()
+# Assigns auto-generated routers for full CRUD
+router.register("recipes", views.RecipeViewSet)
+
+# This is for the reverse lookup
+app_name = "recipe"
+
+urlpatterns = [path("", include(router.urls))]

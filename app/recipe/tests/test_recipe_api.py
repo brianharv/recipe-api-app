@@ -31,6 +31,7 @@ def create_recipe(user, **params):
     defaults.update(params)
 
     recipe = Recipe.objects.create(user=user, **defaults)
+    return recipe
 
 
 class PublicRecipeAPITests(TestCase):
@@ -58,8 +59,8 @@ class PrivateRecipeAPITests(TestCase):
 
     def test_retrieve_recipes(self):
         """Test retreiving a list of recipes"""
-        create_recipe(user=self.user)
-        create_recipe(user=self.user)
+        create_recipe(user=self.user, title="Sample recipe 1")
+        create_recipe(user=self.user, title="Sample recipe 2")
 
         res = self.client.get(RECIPES_URL)
 
@@ -74,8 +75,8 @@ class PrivateRecipeAPITests(TestCase):
             "other@example.com",
             "password123",
         )
-        create_recipe(user=other_user)
-        create_recipe(user=self.user)
+        create_recipe(user=other_user, title="Other user example")
+        create_recipe(user=self.user, title="Original user example")
 
         res = self.client.get(RECIPES_URL)
 
