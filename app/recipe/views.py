@@ -13,7 +13,7 @@ from recipe import serializers
 class RecipeViewSet(viewsets.ModelViewSet):
     """View for manage recipe APIs."""
 
-    serializer_class = serializers.RecipeSerializer
+    serializer_class = serializers.RecipeDetailSerializer
     # represents the objects that are available for this viewset
     queryset = Recipe.objects.all()
     authentication_classes = [TokenAuthentication]
@@ -23,3 +23,11 @@ class RecipeViewSet(viewsets.ModelViewSet):
         """Retrieve recipes for authenticated user."""
         # overwriting the framework provided method with additional filtering
         return self.queryset.filter(user=self.request.user).order_by("-id")
+
+    # overwriting built-in fn
+    def get_serializer_class(self):
+        """Return the serializer class for request."""
+        if self.action == "list":
+            return serializers.RecipeSerializer
+
+        return self.serializer_class
