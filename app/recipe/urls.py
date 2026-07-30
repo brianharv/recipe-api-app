@@ -11,6 +11,7 @@ from recipe import views
 router = DefaultRouter()
 # Assigns auto-generated routers for full CRUD
 router.register("recipes", views.RecipeViewSet)
+router.register("tags", views.TagViewSet)
 
 # This is for the reverse lookup
 app_name = "recipe"
