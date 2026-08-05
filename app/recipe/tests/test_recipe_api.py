@@ -223,7 +223,7 @@ class PrivateRecipeAPITests(TestCase):
             exists = recipe.tags.filter(name=tag["name"], user=self.user).exists()
             self.assertTrue(exists)
 
-    def create_recipe_with_existing_tag(self):
+    def test_create_recipe_with_existing_tag(self):
         """Test creating a recipe with existing tags."""
         tag_indian = Tag.objects.create(user=self.user, name="Indian")
         payload = {
