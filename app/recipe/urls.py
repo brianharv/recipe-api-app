@@ -12,6 +12,7 @@ router = DefaultRouter()
 # Assigns auto-generated routers for full CRUD
 router.register("recipes", views.RecipeViewSet)
 router.register("tags", views.TagViewSet)
+router.register("ingredients", views.IngredientViewSet)
 
 # This is for the reverse lookup
 app_name = "recipe"
